@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>LuggageExpress — Vận chuyển hành lý</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="logo">LE</div>
+        <div class="brand-text">
+          <div class="brand-title">LuggageExpress</div>
+          <div class="brand-sub">Vận chuyển hành lý — Nhanh & An toàn</div>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <a href="#home" class="nav-link">Trang chủ</a>
+        <a href="#services" class="nav-link">Dịch vụ</a>
+        <a href="#pricing" class="nav-link">Bảng giá</a>
+        <a href="#booking" class="nav-link">Đặt dịch vụ</a>
+        <a href="#support" class="nav-link">Hỗ trợ</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="btn btn-ghost" id="btnSearchToggle" aria-label="Mở tìm kiếm">🔍</button>
+        <a class="btn btn-primary" href="#booking">Đặt ngay</a>
+      </div>
+    </div>
+
+    <div class="search-bar" id="searchBar" aria-hidden="true">
+      <div class="container">
+        <input type="search" placeholder="Tìm kiếm dịch vụ, hướng dẫn..." />
+        <button class="btn">Tìm</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section id="home" class="hero">
+      <div class="container hero-inner">
+        <div class="hero-left">
+          <h1>Vận chuyển hành lý — Nhanh chóng, An toàn, Theo dõi trực tuyến</h1>
+          <p class="lead">Dịch vụ gửi hành lý sân bay, liên tỉnh và giao nhanh trong ngày. Tính giá ngay, đặt dịch vụ và theo dõi đơn hàng dễ dàng.</p>
+          <div class="hero-ctas">
+            <a href="#pricing" class="btn btn-accent">Tính giá ngay</a>
+            <a href="#booking" class="btn btn-outline">Đặt dịch vụ</a>
+          </div>
+
+          <div class="features">
+            <div class="feature">
+              <strong>Tính giá tức thì</strong>
+              <div class="muted">Ước tính chi phí theo kg & km</div>
+            </div>
+            <div class="feature">
+              <strong>Theo dõi thời gian thực</strong>
+              <div class="muted">Nhập mã theo dõi để biết trạng thái</div>
+            </div>
+            <div class="feature">
+              <strong>Dịch vụ Express</strong>
+              <div class="muted">Giao nhanh trong ngày (nội thành)</div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero-right card" aria-labelledby="calcTitle">
+          <h3 id="calcTitle">Tính giá vận chuyển</h3>
+
+          <label>Trọng lượng (kg)</label>
+          <input id="calcWeight" type="number" min="0" step="0.1" value="5" />
+
+          <label>Khoảng cách (km)</label>
+          <input id="calcDistance" type="number" min="1" step="1" value="12" />
+
+          <label>Gói dịch vụ</label>
+          <select id="calcService">
+            <option value="standard">Standard</option>
+            <option value="fragile">Fragile</option>
+            <option value="oversize">Over-size</option>
+          </select>
+
+          <div class="row-between" style="margin-top:8px;">
+            <label class="checkbox-inline"><input id="calcExpress" type="checkbox" /> Express</label>
+            <div class="muted small">Phí Express +25.000 VND</div>
+          </div>
+
+          <div class="calc-result row-between">
+            <div class="muted">Phí ước tính</div>
+            <div id="calcPrice" class="price">-- VND</div>
+          </div>
+
+          <div class="card-actions">
+            <button id="btnCalc" class="btn btn-accent">Tính giá</button>
+            <a href="#booking" class="btn btn-outline">Đặt ngay</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="section container">
+      <h2 class="section-title">Các gói dịch vụ</h2>
+      <p class="muted">Lựa chọn gói phù hợp tùy theo nhu cầu gửi hành lý</p>
+
+      <div class="service-grid">
+        <article class="service-card">
+          <div class="service-icon">📦</div>
+          <h3>Vận chuyển thường</h3>
+          <p>Phù hợp gửi hành lý không gấp, chi phí tiết kiệm.</p>
+        </article>
+
+        <article class="service-card">
+          <div class="service-icon">⚡</div>
+          <h3>Express - Giao nhanh</h3>
+          <p>Giao trong ngày cho các khu vực nội thành.</p>
+        </article>
+
+        <article class="service-card">
+          <div class="service-icon">🛡️</div>
+          <h3>Fragile - Chăm sóc</h3>
+          <p>Đóng gói & xử lý cẩn thận cho đồ dễ vỡ.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- PRICING / TRACKING -->
+    <section id="pricing" class="section stripe">
+      <div class="container two-col">
+        <div>
+          <h2 class="section-title">Theo dõi vận đơn</h2>
+          <p class="muted">Nhập mã vận đơn để kiểm tra trạng thái đơn hàng</p>
+
+          <div class="tracking-box card">
+            <input id="trackId" placeholder="VD: LE-20251124-001" />
+            <div class="row-between" style="margin-top:8px;">
+              <button onclick="checkTracking()" class="btn">Kiểm tra</button>
+              <button onclick="setDemoTracking()" class="btn btn-ghost">Mã demo</button>
+            </div>
+            <div id="trackResult" class="muted small" style="margin-top:8px;">Chưa có thông tin.</div>
+          </div>
+        </div>
+
+        <div>
+          <h2 class="section-title">Bảng giá mẫu</h2>
+          <p class="muted">Ví dụ ước tính chi phí (tham khảo)</p>
+
+          <table class="pricing-table">
+            <thead>
+              <tr><th>Loại</th><th>Base</th><th>Per km</th><th>Per kg</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Standard</td><td>15.000</td><td>1.200</td><td>5.000</td></tr>
+              <tr><td>Fragile</td><td>15.000</td><td>1.200</td><td>6.250</td></tr>
+              <tr><td>Over-size</td><td>15.000</td><td>1.200</td><td>7.000</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOOKING -->
+    <section id="booking" class="section container">
+      <h2 class="section-title">Đặt dịch vụ</h2>
+      <p class="muted">Điền thông tin để chúng tôi liên hệ và xử lý đơn hàng</p>
+
+      <form id="bookingForm" class="booking-form" onsubmit="return submitBooking(event)">
+        <div class="form-grid">
+          <div>
+            <label>Họ tên (người gửi)</label>
+            <input name="senderName" required />
+          </div>
+          <div>
+            <label>Điện thoại</label>
+            <input name="senderPhone" required pattern="[0-9+\\- ]+" />
+          </div>
+
+          <div>
+            <label>Địa chỉ gửi</label>
+            <input name="fromAddress" required />
+          </div>
+          <div>
+            <label>Địa chỉ nhận</label>
+            <input name="toAddress" required />
+          </div>
+
+          <div>
+            <label>Trọng lượng (kg)</label>
+            <input name="weight" type="number" min="0.1" step="0.1" value="5" required />
+          </div>
+          <div>
+            <label>Gói dịch vụ</label>
+            <select name="service">
+              <option value="standard">Standard</option>
+              <option value="fragile">Fragile</option>
+              <option value="express">Express</option>
+            </select>
+          </div>
+
+          <div class="full">
+            <label>Ghi chú</label>
+            <textarea name="notes" rows="3"></textarea>
+          </div>
+
+          <div class="full booking-actions">
+            <div>
+              <label>Phương thức thanh toán</label>
+              <select name="payment" required>
+                <option value="cod">COD</option>
+                <option value="card">Thẻ ngân hàng</option>
+                <option value="momo">Momo / QR</option>
+              </select>
+            </div>
+
+            <div class="booking-summary">
+              <div class="muted">Phí dự tính</div>
+              <div id="bookingPrice" class="price">-- VND</div>
+              <button type="button" onclick="estimateFromBooking()" class="btn btn-outline">Tính phí</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Xác nhận đặt</button>
+          <button type="reset" class="btn btn-ghost">Xóa</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- SUPPORT / FAQ -->
+    <section id="support" class="section container">
+      <h2 class="section-title">Hỗ trợ & FAQ</h2>
+
+      <div class="two-col">
+        <div>
+          <div class="faq">
+            <button class="faq-q">1. Thời gian giao hàng bao lâu?</button>
+            <div class="faq-a">Nội thành: 1–2 ngày. Express nếu có: trong ngày.</div>
+
+            <button class="faq-q">2. Làm sao để khiếu nại hư hỏng?</button>
+            <div class="faq-a">Gửi form khiếu nại kèm ảnh và mã vận đơn. Xử lý trong 72 giờ.</div>
+
+            <button class="faq-q">3. Có bảo hiểm không?</button>
+            <div class="faq-a">Có. Tùy chọn bảo hiểm khi đặt hàng.</div>
+          </div>
+        </div>
+
+        <aside class="card claim-card">
+          <h3>Khiếu nại & Liên hệ</h3>
+          <form onsubmit="return submitClaim(event)">
+            <label>Mã theo dõi</label>
+            <input name="track" required />
+            <label>Mô tả vấn đề</label>
+            <textarea name="desc" rows="4" required></textarea>
+            <label>Liên hệ (Email / SĐT)</label>
+            <input name="contact" required />
+            <div style="margin-top:10px;">
+              <button class="btn btn-primary" type="submit">Gửi khiếu nại</button>
+            </div>
+          </form>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>LuggageExpress</strong>
+        <div class="muted">Địa chỉ: Hà Nội • Hotline: 1900-LE</div>
+      </div>
+      <div class="footer-links muted">
+        <a href="#privacy">Điều khoản</a> • <a href="#contact">Liên hệ</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
